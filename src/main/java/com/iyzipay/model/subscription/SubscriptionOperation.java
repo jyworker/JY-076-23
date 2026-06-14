@@ -5,6 +5,7 @@ import com.iyzipay.HttpClient;
 import com.iyzipay.IyzipayResource;
 import com.iyzipay.Options;
 import com.iyzipay.model.subscription.resource.SubscriptionUpgradeData;
+import com.iyzipay.request.subscription.CancelSubscriptionRequest;
 import com.iyzipay.request.subscription.SubscriptionOrderOperationRequest;
 import com.iyzipay.request.subscription.UpgradeSubscriptionRequest;
 
@@ -21,6 +22,15 @@ public class SubscriptionOperation extends IyzipayResource {
                 getHttpHeadersV2(path, null, options),
                 null,
                 SubscriptionOperation.class);
+    }
+
+    public static SubscriptionOperation cancelSafely(String subscriptionReferenceCode, Options options) {
+        CancelSubscriptionRequest request = new CancelSubscriptionRequest(subscriptionReferenceCode);
+        return SafeSubscriptionCancelExecutor.getInstance().execute(request, options);
+    }
+
+    public static SubscriptionOperation cancelSafely(CancelSubscriptionRequest request, Options options) {
+        return SafeSubscriptionCancelExecutor.getInstance().execute(request, options);
     }
 
     public static SubscriptionOperation activate(String subscriptionReferenceCode, Options options) {
@@ -55,6 +65,10 @@ public class SubscriptionOperation extends IyzipayResource {
 
     public SubscriptionUpgradeData getSubscriptionUpgradeData() {
         return subscriptionUpgradeData;
+    }
+
+    public void setSubscriptionUpgradeData(SubscriptionUpgradeData subscriptionUpgradeData) {
+        this.subscriptionUpgradeData = subscriptionUpgradeData;
     }
 
 }
